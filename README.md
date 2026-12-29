@@ -45,7 +45,7 @@ flowchart LR
         A[Create the server] --> B[Make the changes] --> C[Working in the lab]
     end
     subgraph cloud [Cloud, planned]
-        D[Export the VHD] --> E[Upload it to the cloud] --> F[Fixed public IP] --> G[Point the DNS to it] --> H[Production]
+        D[Export the VHD] --> E[Upload it to the cloud] --> F[Fixed public IP] --> G[Point the DNS to it] --> S[SSL certificate] --> H[Production]
     end
     C --> D
 ```
@@ -56,6 +56,7 @@ flowchart LR
 | Export the VHD and upload it | Accounts, companies and theme go along with the disk | Planned |
 | Fixed public IP | The lab VM changed address and the panel stopped accepting logins | Planned |
 | DNS name pointing to that IP | Agents store a name that stays the same, and the certificate needs it | Planned |
+| SSL certificate | Free from Let's Encrypt and renewed automatically, so the panel opens without a browser warning | Planned |
 | Production | Agents are installed on client computers only here | Planned |
 
 The guide for the planned stages is [Move to the cloud](docs/4-move-to-cloud.md).
@@ -70,14 +71,14 @@ flowchart LR
     D --> E[Import the companies]
     E --> F[Give technicians access]
     F --> G[Apply the theme]
-    G --> H[Cloud, fixed IP, DNS, certificate and 2FA]
+    G --> H[Cloud, fixed IP, DNS, SSL and 2FA]
     H --> I[Install agents]
 ```
 
 1. [Install the server](docs/1-install.md): Hyper-V VM, Ubuntu Server, Docker and MeshCentral.
 2. [Companies and technicians](docs/2-companies-and-technicians.md): one device group per company, imported from a CSV file.
 3. [Apply the theme](docs/3-theme.md), and replace the placeholder brand with yours.
-4. [Move to the cloud](docs/4-move-to-cloud.md): export the VHD to a provider, with a fixed IP, a DNS name and a free certificate.
+4. [Move to the cloud](docs/4-move-to-cloud.md): export the VHD to a provider, with a fixed IP, a DNS name and a free SSL certificate.
 5. [Troubleshooting](docs/troubleshooting.md): the problems that came up, and what fixed them.
 
 > [!IMPORTANT]
@@ -104,7 +105,7 @@ The two Python scripts need nothing beyond Python 3. They ask for the MeshCentra
 3. **Fixing what broke.** The VM ran out of memory, and the panel refused logins when its IP changed. Both are in [Troubleshooting](docs/troubleshooting.md).
 4. **Companies from a list.** Dozens of groups by hand would be slow and error-prone, so a script reads a CSV, shows what it would do and only then creates them.
 5. **The look, in three rounds.** Colors and logo, then menu, cards and search, then the home page.
-6. **Planning production.** With the VM working, the next step was designed around its disk: export the VHD, upload it, fix the IP and point the DNS.
+6. **Planning production.** With the VM working, the next step was designed around its disk: export the VHD, upload it, fix the IP, point the DNS and install the SSL certificate.
 
 Concept, requirements, decisions and testing on the server by Rokay. Code written with Claude Code as an AI pair programmer.
 
