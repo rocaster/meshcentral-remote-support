@@ -1,0 +1,56 @@
+/* Remote support theme for MeshCentral: login and message pages (desktop and mobile) */
+body { background: var(--rs-deep) !important; color: var(--rs-text); font-family: var(--rs-body); }
+
+#logincell { padding: 24px 0; }
+#loginPicture { display: block; width: 320px; max-width: 90vw; height: auto; margin: 0 auto 22px; }
+
+#loginpanel, #createpanel, #resetpanel, #tokenpanel, #resettokenpanel, #resetpasswordpanel, #checkemailpanel, #waitpushpanel {
+    background: linear-gradient(rgba(26, 29, 39, .94), rgba(16, 18, 24, .92)) !important;
+    border: 1px solid var(--rs-line);
+    border-radius: 10px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .45) !important;
+    color: var(--rs-text) !important;
+}
+#loginpanel a, #createpanel a, #resetpanel a, #tokenpanel a, #resettokenpanel a, #resetpasswordpanel a, #checkemailpanel a, #waitpushpanel a,
+#welcomeText a, #flink a:link, #flink a:visited, #flink a:hover, #flink a:active { color: var(--rs-accent) !important; }
+#logincell hr { border: 0; border-top: 1px solid var(--rs-line); }
+
+#logincell input[type=text], #logincell input[type=password], #logincell select,
+#loginpanel input[type=text], #loginpanel input[type=password], #loginpanel select {
+    background-color: var(--rs-raised) !important;
+    color: var(--rs-text) !important;
+    border: 1px solid rgba(165, 180, 255, .28) !important;
+    border-radius: 6px !important;
+}
+#logincell input::placeholder, #loginpanel input::placeholder { color: var(--rs-muted); opacity: 1; }
+#logincell input[type=text]:focus, #logincell input[type=password]:focus, #logincell select:focus,
+#loginpanel input[type=text]:focus, #loginpanel input[type=password]:focus { outline: 2px solid var(--rs-accent); outline-offset: 1px; }
+#logincell input:-webkit-autofill, #loginpanel input:-webkit-autofill {
+    -webkit-text-fill-color: var(--rs-text);
+    box-shadow: 0 0 0 40px var(--rs-raised) inset !important;
+}
+
+#logincell input[type=button], #loginpanel input[type=button], #createpanel input[type=button], #resetpanel input[type=button], #tokenpanel input[type=button] {
+    background: var(--rs-accent) !important;
+    color: var(--rs-deep) !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    padding: 9px 14px !important;
+    font: 800 14px var(--rs-title) !important;
+    cursor: pointer;
+}
+#logincell input[type=button]:hover, #loginpanel input[type=button]:hover { filter: brightness(1.08); }
+#logincell input[type=button]:focus-visible, #loginpanel input[type=button]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#logincell input[type=button]:disabled, #loginpanel input[type=button]:disabled { filter: grayscale(.7) brightness(.7); cursor: default; }
+
+/* Server messages use a dark red inline color that is unreadable on navy */
+.msg.error b { color: #ff9d9d !important; }
+.msg.success b { color: #9fdcae !important; }
+
+#welcomeText { color: var(--rs-text) !important; font: 600 15px/1.6 var(--rs-title) !important; }
+#mainTitle { font-family: var(--rs-title); color: var(--rs-text); }
+#mainMessage { color: var(--rs-muted); }
+
+/* Mobile login */
+#masthead { background-color: var(--rs-ink) !important; border-bottom: 1px solid var(--rs-line); box-sizing: border-box; }
+#footer { background-color: var(--rs-ink) !important; }

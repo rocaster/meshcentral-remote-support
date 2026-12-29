@@ -1,0 +1,20 @@
+# MeshCentral on its own VM. Copy to ~/meshcentral/compose.yaml.
+# HOSTNAME and ALLOW_NEW_ACCOUNTS are left out on purpose: the image ignores
+# them unless DYNAMIC_CONFIG is on. Use scripts/set-address.sh instead.
+services:
+  meshcentral:
+    image: ghcr.io/ylianst/meshcentral:latest
+    restart: unless-stopped
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - meshcentral-data:/opt/meshcentral/meshcentral-data
+      - meshcentral-files:/opt/meshcentral/meshcentral-files
+      - meshcentral-web:/opt/meshcentral/meshcentral-web
+      - meshcentral-backups:/opt/meshcentral/meshcentral-backups
+volumes:
+  meshcentral-data:
+  meshcentral-files:
+  meshcentral-web:
+  meshcentral-backups:

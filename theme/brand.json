@@ -1,0 +1,7 @@
+{
+  "name": "Acme IT Support",
+  "logoText": "Acme",
+  "tagline": "IT SUPPORT",
+  "welcomeText": "Remote support portal",
+  "colors": { "deep": "#101218", "ink": "#171a23", "tileFrom": "#333a4f", "tileTo": "#20242f", "accent": "#a5b4ff", "accent2": "#ffb86b", "text": "#f3f4f8", "muted": "#a9afbf" }
+}

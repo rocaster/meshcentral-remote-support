@@ -1,0 +1,6 @@
+node_modules/
+package-lock.json
+*.vhdx
+*.7z
+# Your real list of companies
+/companies.csv

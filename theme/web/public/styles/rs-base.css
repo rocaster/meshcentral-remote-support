@@ -1,0 +1,17 @@
+/* Remote support theme for MeshCentral: shared colors and fonts */
+@font-face { font-family: "RS Montserrat"; font-weight: 600; font-display: swap; src: url(rs-montserrat-600.woff2) format("woff2"); }
+@font-face { font-family: "RS Montserrat"; font-weight: 800; font-display: swap; src: url(rs-montserrat-800.woff2) format("woff2"); }
+
+:root {
+    --rs-deep: #101218;
+    --rs-ink: #171a23;
+    --rs-raised: #20242f;
+    --rs-raised-2: #2c3242;
+    --rs-accent: #a5b4ff;
+    --rs-accent-2: #ffb86b;
+    --rs-text: #f3f4f8;
+    --rs-muted: #a9afbf;
+    --rs-line: rgba(165, 180, 255, .18);
+    --rs-title: "RS Montserrat", Montserrat, "Segoe UI", Arial, sans-serif;
+    --rs-body: "Open Sans", "Segoe UI", Arial, sans-serif;
+}
